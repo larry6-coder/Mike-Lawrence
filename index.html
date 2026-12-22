@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike Lawrence — Web Developer, Networking & IT Trainer</title>
+<meta name="description" content="Mike Lawrence: web developer, networking specialist and computer trainer. Exploring fintech and cybersecurity.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1220;--bg2:#0F1B33;--line:#1B2745;--text:#E6EDF7;--mute:#93A3BE;--accent:#2DD4BF;--accent2:#38BDF8;--gold:#F5C451;--violet:#8B5CF6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;z-index:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+.orb{position:fixed;z-index:0;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.28}
+.o1{width:420px;height:420px;background:var(--accent);top:-120px;left:-100px;animation:drift 18s ease-in-out infinite}
+.o2{width:380px;height:380px;background:var(--violet);bottom:-140px;right:-100px;animation:drift 22s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(60px,50px) scale(1.12)}}
+#glow{position:fixed;z-index:1;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(45,212,191,.13),transparent 62%);pointer-events:none;transition:opacity .4s;opacity:0}
+.wrap{position:relative;z-index:3;max-width:1100px;margin:0 auto;padding:0 20px}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#pre.out{opacity:0;visibility:hidden}
+.pre-in{text-align:center}
+.pre-in .sh{font-size:3.2rem;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15);filter:drop-shadow(0 0 18px rgba(45,212,191,.7))}}
+.pre-bar{width:160px;height:3px;background:var(--line);border-radius:3px;margin:18px auto 0;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));animation:ld var(--d,1.1s) ease forwards}
+@keyframes ld{to{width:100%}}
+#pre.quick{transition:opacity .22s,visibility .22s}
+.pre-t{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mute);letter-spacing:.04em}
+.pre-t b{color:var(--accent);font-weight:500}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(16px);background:rgba(11,18,32,.7);border-bottom:1px solid var(--line);transition:transform .4s}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#06231f;font-style:normal;font-size:.95rem;box-shadow:0 6px 20px -6px rgba(45,212,191,.7)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a{padding:8px 15px;border-radius:999px;color:var(--mute);font-size:.93rem;font-weight:500;transition:.25s;position:relative}
+nav a:hover,nav a.on{color:var(--text);background:var(--bg2)}
+.cta-sm{background:var(--accent);color:#04201c!important;font-weight:600}
+.cta-sm:hover{background:#5eead4!important}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:42px;height:42px;border-radius:12px;font-size:1.2rem;cursor:pointer}
+@media(max-width:780px){.burger{display:block}nav ul{position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg);padding:14px 20px 20px;border-bottom:1px solid var(--line);display:none}nav ul.open{display:flex}nav a{display:block;padding:12px 14px}}
+/* pages */
+main{display:none;padding-top:66px;min-height:100vh;position:relative}
+main.show{display:block;animation:pg .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+section{padding:90px 0 20px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--accent)}
+h2{font-size:clamp(1.8rem,4.6vw,2.8rem);margin-bottom:14px}
+.lead{color:var(--mute);max-width:650px;font-size:1.05rem}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 45%,var(--gold) 80%,var(--accent));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 8s linear infinite}
+@keyframes gs{to{background-position:250% 0}}
+/* hero */
+.hero{min-height:calc(100vh - 66px);display:flex;align-items:center;padding:50px 0 60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(15,27,51,.7);padding:7px 14px;border-radius:999px;font-size:.84rem;color:var(--mute);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%,100%{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+.hero h1{font-size:clamp(2.6rem,8.5vw,5rem);margin-bottom:18px}
+.type{font-family:'Space Grotesk';font-size:clamp(1.15rem,3vw,1.6rem);min-height:2.2em}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero p.lead{margin:12px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:14px;font-weight:600;font-size:.97rem;transition:box-shadow .3s,border-color .3s,color .3s,background .3s;border:1px solid var(--line);cursor:pointer;font-family:inherit;will-change:transform}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04201c;border:0;box-shadow:0 10px 30px -10px rgba(45,212,191,.6)}
+.btn.pri:hover{box-shadow:0 18px 40px -10px rgba(45,212,191,.85)}
+.btn.sec{background:rgba(15,27,51,.6);color:var(--text)}
+.btn.sec:hover{border-color:var(--accent);color:var(--accent)}
+.scroll-cue{position:absolute;bottom:14px;left:50%;translate:-50% 0;width:24px;height:40px;border:2px solid var(--line);border-radius:14px;opacity:.8}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--accent);animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:780px){.scroll-cue{display:none}}
+.badge-card{position:relative;aspect-ratio:1;max-width:360px;margin:auto;width:100%;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px dashed var(--line)}
+.r1{inset:0;animation:spin 30s linear infinite}
+.r2{inset:11%;border:1px solid rgba(45,212,191,.28);animation:spin 20s linear infinite reverse}
+.r3{inset:22%;border:1px dashed rgba(56,189,248,.3);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit{position:absolute;inset:0;animation:spin 24s linear infinite}
+.orbit span{position:absolute;width:46px;height:46px;margin:-23px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.3rem;animation:spin 24s linear infinite reverse;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.orbit span:nth-child(1){left:50%;top:0}.orbit span:nth-child(2){left:100%;top:50%}.orbit span:nth-child(3){left:50%;top:100%}.orbit span:nth-child(4){left:0;top:50%}
+.core{width:48%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#16325c,#0b1630);border:1px solid rgba(45,212,191,.35);display:grid;place-items:center;font-size:4.4rem;animation:float 5s ease-in-out infinite;box-shadow:0 0 70px -10px rgba(45,212,191,.5),inset 0 0 30px rgba(45,212,191,.12)}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr}.badge-card{max-width:270px;order:-1}.hero{padding-top:24px}}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:rgba(15,27,51,.45);position:relative;z-index:3;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 32s linear infinite;font-family:'Space Grotesk';font-weight:500;color:var(--mute);white-space:nowrap}
+.marq span:before{content:"✦";color:var(--accent);margin-right:46px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{text-align:center;padding:24px 10px;border:1px solid var(--line);border-radius:18px;background:rgba(15,27,51,.6)}
+.stat b{font-family:'Space Grotesk';font-size:2.4rem;display:block}
+.stat span{color:var(--mute);font-size:.86rem}
+/* cards */
+.grid{display:grid;gap:18px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3,.g2{grid-template-columns:1fr}}
+.card{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;background:linear-gradient(180deg,rgba(18,32,60,.82),rgba(13,23,44,.82));backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative;overflow:hidden;display:block;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,border-color .35s,box-shadow .35s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(45,212,191,.16),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{border-color:rgba(45,212,191,.55);box-shadow:0 28px 56px -26px rgba(45,212,191,.45)}
+.card:hover:before{opacity:1}
+.card>*{position:relative;z-index:1}
+.feat{border:1px solid transparent;background:linear-gradient(#10203d,#0d172c) padding-box,linear-gradient(120deg,var(--accent),var(--accent2),var(--gold),var(--violet),var(--accent)) border-box;background-size:auto,300% 100%;animation:bp 7s linear infinite}
+@keyframes bp{to{background-position:0 0,300% 0}}
+.ico{width:50px;height:50px;border-radius:15px;background:rgba(45,212,191,.12);color:var(--accent);display:grid;place-items:center;font-size:1.45rem;margin-bottom:16px}
+.card h3{font-size:1.22rem;margin-bottom:8px}
+.card p{color:var(--mute);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(56,189,248,.1);color:var(--accent2);border:1px solid rgba(56,189,248,.2)}
+.card .status{position:absolute;top:18px;right:18px;z-index:2;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.06em;backdrop-filter:blur(6px)}
+.s-live{background:rgba(6,40,30,.8);color:#34d399}.s-wip{background:rgba(50,38,6,.8);color:var(--gold)}.s-soon{background:rgba(20,28,45,.85);color:var(--mute)}
+.thumb{height:140px;border-radius:15px;margin-bottom:18px;background:linear-gradient(135deg,#12305a,#0e7490 60%,#2dd4bf);display:grid;place-items:center;font-size:2.7rem;position:relative;overflow:hidden}
+.thumb:after{content:"";position:absolute;inset:-50%;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);animation:sh 5s infinite;transform:translateX(-60%)}
+@keyframes sh{40%,100%{transform:translateX(60%)}}
+.t2{background:linear-gradient(135deg,#3b1d6b,#7c3aed 60%,#38bdf8)}.t3{background:linear-gradient(135deg,#5a3a0b,#d97706 60%,#f5c451)}.t4{background:linear-gradient(135deg,#0b3a2e,#059669 60%,#6ee7b7)}.t5{background:linear-gradient(135deg,#4a1130,#e11d48 60%,#fb923c)}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px;align-items:start}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+.about p{color:var(--mute);margin-bottom:14px}
+/* terminal */
+.term{background:#070d1a;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.term-h{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#0c1527;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--mute)}
+.term-h i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
+.term-h em{margin-left:8px;font-style:normal}
+.term-b{padding:18px;font-family:'JetBrains Mono',monospace;font-size:.82rem;min-height:236px;line-height:1.9}
+.term-b .ok{color:#34d399}.term-b .no{color:#fb7185}.term-b .cm{color:var(--accent2)}.term-b .dim{color:var(--mute)}
+/* tip */
+.tip{margin-top:26px;border:1px solid var(--line);background:rgba(15,27,51,.6);border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center}
+.tip .ic{font-size:2rem}
+.tip .lbl{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+#tipText{transition:opacity .4s,transform .4s;margin-top:4px}
+#tipText.sw{opacity:0;transform:translateY(8px)}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots i{width:18px;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.dots i.on{background:var(--accent);width:34px}
+/* timeline */
+.tl{position:relative;margin-top:34px;padding-left:30px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl .it{position:relative;margin-bottom:22px;background:rgba(15,27,51,.7);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:.3s}
+.tl .it:hover{border-color:rgba(45,212,191,.5);transform:translateX(6px)}
+.tl .it:before{content:"";position:absolute;left:-30px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(45,212,191,.12)}
+.tl time{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tl h3{font-size:1.12rem;margin:4px 0}.tl p{color:var(--mute);font-size:.94rem}
+/* steps / faq */
+.steps{counter-reset:s}.step{counter-increment:s}
+.step h3:before{content:"0" counter(s);color:var(--accent);margin-right:10px;font-size:.95rem}
+details{border:1px solid var(--line);background:rgba(15,27,51,.6);border-radius:16px;padding:18px 22px;margin-bottom:12px;transition:.3s}
+details[open]{border-color:rgba(45,212,191,.5)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:12px;font-size:.96rem}
+/* contact form */
+.form{display:grid;gap:14px;margin-top:22px}
+.form input,.form select,.form textarea{width:100%;background:#0a1426;border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:var(--text);font:inherit;transition:.3s}
+.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.15)}
+.form textarea{min-height:120px;resize:vertical}
+.copy{margin-top:12px;background:none;border:1px solid var(--line);color:var(--accent);border-radius:10px;padding:6px 12px;font-size:.8rem;cursor:pointer;font-family:inherit}
+.copy:hover{border-color:var(--accent)}
+.pagehead{padding:76px 0 0}
+.pagehead h1{font-size:clamp(2.2rem,6.5vw,3.6rem);margin-bottom:12px}
+.cta-band{margin-top:90px;background:linear-gradient(135deg,rgba(45,212,191,.14),rgba(56,189,248,.09),rgba(139,92,246,.12));border:1px solid rgba(45,212,191,.3);border-radius:28px;padding:50px 26px;text-align:center}
+footer{position:relative;z-index:3;text-align:center;color:var(--mute);font-size:.86rem;padding:50px 20px 110px}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-top:30px}
+@media(max-width:780px){.gal{grid-template-columns:1fr}}
+.shot{position:relative;max-width:390px;margin:auto;width:100%}
+.shot:before{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid rgba(45,212,191,.35);border-radius:28px}
+.fr{position:relative;border-radius:27px;padding:3px;background:linear-gradient(120deg,var(--accent),var(--accent2),var(--gold),var(--violet),var(--accent));background-size:300% 100%;animation:bp2 7s linear infinite;cursor:zoom-in}
+@keyframes bp2{to{background-position:300% 0}}
+.fr>img,.fr>.av{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;background:var(--bg2)}
+.av{display:grid!important;place-items:center;font-family:'Space Grotesk';font-size:5.5rem;font-weight:700;color:var(--accent);background:radial-gradient(circle at 30% 20%,#16325c,#0b1630)!important;cursor:default}
+.shot .tagb{position:absolute;left:-12px;bottom:30px;z-index:2;background:var(--bg2);border:1px solid var(--line);padding:9px 15px;border-radius:14px;font-size:.82rem;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
+.shot .tagb2{left:auto;right:-12px;bottom:auto;top:30px;animation-delay:-3s;color:var(--accent)}
+#lb{position:fixed;inset:0;z-index:95;background:rgba(5,9,18,.93);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid;animation:pg .35s ease}
+#lb img{max-width:92vw;max-height:86vh;border-radius:20px;box-shadow:0 40px 90px -20px rgba(0,0,0,.9)}
+#lbx{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:1.1rem;cursor:pointer}
+/* fabs */
+.fab{position:fixed;right:18px;z-index:70;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;border:0;cursor:pointer;transition:.3s}
+#wa{bottom:20px;background:#25D366;color:#fff;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);animation:ping2 2.4s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+#top{bottom:86px;background:var(--bg2);color:var(--accent);border:1px solid var(--line);opacity:0;visibility:hidden;font-size:1.1rem}
+#top.on{opacity:1;visibility:visible}
+#toast{position:fixed;left:50%;bottom:30px;z-index:80;translate:-50% 30px;background:var(--accent);color:#04201c;font-weight:600;padding:12px 22px;border-radius:14px;opacity:0;transition:.4s;pointer-events:none}
+#toast.on{opacity:1;translate:-50% 0}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));z-index:100}
+/* reveal (uses translate so it never fights card tilt transforms) */
+.rv{opacity:0;translate:0 28px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;translate:0 0}#pre{display:none}}
+</style>
+</head>
+<body>
+<div id="pre"><div class="pre-in"><div class="sh">🛡️</div><div class="pre-bar"><i></i></div><div class="pre-t" id="preT">Initializing <b>secure</b> portfolio…</div></div></div>
+<div class="bar" id="bar"></div>
+<div class="orb o1"></div><div class="orb o2"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="glow"></div>
+
+<header id="hd">
+ <div class="wrap nav">
+  <a class="logo" href="#home"><i>M</i>Mike Lawrence</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav><ul id="menu">
+   <li><a href="#home" data-n="home">Home</a></li>
+   <li><a href="#services" data-n="services">Services</a></li>
+   <li><a href="#projects" data-n="projects">Projects</a></li>
+   <li><a href="#updates" data-n="updates">Updates</a></li>
+   <li><a href="#gallery" data-n="gallery">Gallery</a></li>
+   <li><a class="cta-sm" href="#contact" data-n="contact">Hire me</a></li>
+  </ul></nav>
+ </div>
+</header>
+
+<!-- HOME -->
+<main id="home" class="show">
+ <div class="wrap">
+  <div class="hero"><div class="hero-grid">
+   <div>
+    <div class="pill"><span class="dot"></span> Available for projects &amp; training</div>
+    <h1>Hi, I'm <span class="grad">Mike Lawrence.</span></h1>
+    <div class="type"><span id="typed"></span><span class="caret"></span></div>
+    <p class="lead">I build modern websites, set up and secure networks, and train people to be confident with computers. Right now I'm going deeper into fintech and cybersecurity.</p>
+    <div class="btns">
+     <a class="btn pri mag" href="#projects">View my work →</a>
+     <a class="btn sec mag" href="#contact">Let's talk</a>
+    </div>
+   </div>
+   <div class="badge-card">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="orbit"><span>💻</span><span>🌐</span><span>🎓</span><span>🔐</span></div>
+    <div class="core">🛡️</div>
+   </div>
+  </div><div class="scroll-cue"></div></div>
+ </div>
+
+ <div class="marq"><div id="mq"></div></div>
+
+ <div class="wrap">
+  <section id="about">
+   <div class="rv"><div class="eyebrow">About me</div><h2>Developer. Networker. Trainer.</h2></div>
+   <div class="about">
+    <div class="rv">
+     <p>I'm a young web developer who also works in networking and is a full computer trainer. I like turning ideas into clean, fast websites, and I like helping people understand the technology they use every day.</p>
+     <p>My newest focus is the point where money meets security: how fintech platforms protect people, and how to build and teach with that mindset. I share what I learn on Instagram and YouTube.</p>
+     <div class="btns" style="margin-top:20px"><a class="btn sec" href="https://instagram.com/1160.larry" target="_blank" rel="noopener">📸 Instagram</a><a class="btn sec" href="https://youtube.com/@larry6-coder" target="_blank" rel="noopener">▶️ YouTube</a></div>
+    </div>
+    <div class="term rv">
+     <div class="term-h"><i></i><i></i><i></i><em>security-check.sh</em></div>
+     <div class="term-b" id="term"></div>
+    </div>
+   </div>
+   <div class="tip rv"><div class="ic">💡</div><div><div class="lbl">Cyber tip</div><div id="tipText"></div><div class="dots" id="dots"></div></div></div>
+  </section>
+
+  <section id="gallery">
+   <div class="gal">
+    <div class="rv">
+     <div class="eyebrow">Gallery</div>
+     <h2>The person behind <span class="grad">the code.</span></h2>
+     <p class="lead">Behind every website, network and training session there's a real person you can talk to. That's me: friendly, hands-on and always learning.</p>
+     <div class="btns" style="margin-top:24px"><a class="btn pri mag" href="#contact">Say hello →</a></div>
+     <p style="color:var(--mute);font-size:.82rem;margin-top:16px">Tap the photo to enlarge.</p>
+    </div>
+    <!-- To add more photos later: copy one .shot block inside .gal and change the src -->
+    <div class="shot rv">
+     <span class="tagb">💻 Web · 🌐 Network · 🎓 Training</span>
+     <span class="tagb tagb2">Mike Lawrence</span>
+     <div class="fr"><img src="me.jpg" alt="Mike Lawrence" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'av',textContent:'ML'}))"></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <div class="stats rv">
+    <div class="stat"><b class="grad" data-count="3">0</b><span>Core skills</span></div>
+    <div class="stat"><b class="grad" data-count="4">0</b><span>Services offered</span></div>
+    <div class="stat"><b class="grad" data-count="6">0</b><span>Projects &amp; ideas</span></div>
+    <div class="stat"><b class="grad" data-count="2">0</b><span>Channels I create on</span></div>
+   </div>
+  </section>
+
+  <section>
+   <div class="rv"><div class="eyebrow">What I do</div><h2>Services built around you</h2><p class="lead">From a first website to a secure office network, with training so your team can actually use it.</p></div>
+   <div class="grid g3">
+    <div class="card tilt rv"><div class="ico">💻</div><h3>Web Development</h3><p>Fast, responsive, professional websites and portfolios, designed to look sharp on phones first.</p><div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Responsive</span><span class="tag">Animations</span></div></div>
+    <div class="card tilt rv"><div class="ico">🌐</div><h3>Networking</h3><p>Home, school and small-business network setup: Wi-Fi, routers, cabling, sharing and troubleshooting.</p><div class="tags"><span class="tag">LAN/Wi-Fi</span><span class="tag">Setup</span><span class="tag">Support</span></div></div>
+    <div class="card tilt rv"><div class="ico">🎓</div><h3>Computer Training</h3><p>Hands-on classes from computer basics to office tools and internet safety, for beginners and teams.</p><div class="tags"><span class="tag">Beginners</span><span class="tag">Office tools</span><span class="tag">Safety</span></div></div>
+   </div>
+   <div class="btns rv" style="margin-top:26px"><a class="btn sec" href="#services">See all services →</a></div>
+  </section>
+
+  <section>
+   <div class="rv"><div class="eyebrow">Featured</div><h2>Latest work</h2></div>
+   <div class="grid g2">
+    <div class="card feat tilt rv"><span class="status s-live">LIVE</span><div class="thumb">🌍</div><h3>This portfolio</h3><p>A fast, animated, mobile-friendly personal site with separate landing pages for services, projects and updates.</p></div>
+    <div class="card tilt rv"><span class="status s-wip">IN PROGRESS</span><div class="thumb t2">🛡️</div><h3>Fintech Security Feed</h3><p>An Instagram series breaking down how money apps, wallets and trading platforms stay safe, and how to protect yourself.</p></div>
+   </div>
+   <div class="btns rv" style="margin-top:26px"><a class="btn sec" href="#projects">All projects →</a></div>
+  </section>
+
+  <div class="cta-band rv"><h2>Have an idea? Let's make it real.</h2><p class="lead" style="margin:0 auto 24px">Websites, networks, training or a cyber safety session. One message is all it takes.</p><div class="btns" style="justify-content:center"><a class="btn pri mag" href="#contact">Start a project →</a></div></div>
+ </div>
+</main>
+
+<!-- SERVICES -->
+<main id="services">
+ <div class="wrap">
+  <div class="pagehead rv"><div class="eyebrow">Services</div><h1>Work with <span class="grad">me</span></h1><p class="lead">Pick what you need. Every job starts with a quick chat so I understand your goal.</p></div>
+  <section style="padding-top:40px">
+   <div class="grid g2" style="margin-top:0">
+    <div class="card tilt rv"><div class="ico">💻</div><h3>Website &amp; portfolio</h3><p>Custom, responsive site with animations, contact buttons and hosting guidance. Ideal for individuals, creators and small businesses.</p><div class="tags"><span class="tag">Design</span><span class="tag">Build</span><span class="tag">Launch</span></div></div>
+    <div class="card tilt rv"><div class="ico">📡</div><h3>Network setup &amp; repair</h3><p>Wi-Fi coverage, router configuration, wired networks, shared printers and fixing slow or unstable connections.</p><div class="tags"><span class="tag">Install</span><span class="tag">Optimise</span><span class="tag">Fix</span></div></div>
+    <div class="card tilt rv"><div class="ico">🎓</div><h3>Computer training</h3><p>One-on-one or group sessions: computer basics, typing, Word/Excel/PowerPoint, email and using the internet confidently.</p><div class="tags"><span class="tag">Individuals</span><span class="tag">Groups</span><span class="tag">Schools</span></div></div>
+    <div class="card tilt rv"><div class="ico">🔐</div><h3>Cyber safety sessions</h3><p>Practical sessions on passwords, scams, phishing and safe use of mobile money and online banking, tailored for fintech users.</p><div class="tags"><span class="tag">Awareness</span><span class="tag">Fintech</span><span class="tag">Practical</span></div></div>
+   </div>
+  </section>
+  <section>
+   <div class="rv"><div class="eyebrow">How it works</div><h2>Simple process</h2></div>
+   <div class="grid g3 steps">
+    <div class="card step rv"><h3>Chat</h3><p>Tell me what you need on WhatsApp, call or email.</p></div>
+    <div class="card step rv"><h3>Plan</h3><p>I propose the scope, timeline and price.</p></div>
+    <div class="card step rv"><h3>Deliver</h3><p>I build, set up or teach, then support you after.</p></div>
+   </div>
+  </section>
+  <section>
+   <div class="rv"><div class="eyebrow">FAQ</div><h2>Quick answers</h2></div>
+   <div style="margin-top:26px;max-width:760px" class="rv">
+    <details><summary>How do we get started?</summary><p>Send me a message on WhatsApp or use the form on the contact page. Tell me what you need and I'll reply with next steps.</p></details>
+    <details><summary>How much does it cost?</summary><p>It depends on the scope of the work. Message me with the details and I'll send a clear quote before anything starts.</p></details>
+    <details><summary>Can complete beginners join the training?</summary><p>Yes. Training starts from the basics and moves at your pace, for individuals or groups.</p></details>
+    <details><summary>Will my website work on phones?</summary><p>Always. I design phone-first, then scale up for tablets and computers.</p></details>
+    <details><summary>How can I host my site for free?</summary><p>You can host a static site free on GitHub Pages. I can guide you through setting it up.</p></details>
+   </div>
+  </section>
+  <div class="cta-band rv"><h2>Ready when you are.</h2><div class="btns" style="justify-content:center;margin-top:20px"><a class="btn pri mag" href="#contact">Request a quote →</a></div></div>
+ </div>
+</main>
+
+<!-- PROJECTS -->
+<main id="projects">
+ <div class="wrap">
+  <div class="pagehead rv"><div class="eyebrow">Projects</div><h1>Things I'm <span class="grad">building</span></h1><p class="lead">A growing collection. New projects get added here first.</p></div>
+  <section style="padding-top:40px">
+   <div class="grid g3" style="margin-top:0">
+    <div class="card feat tilt rv"><span class="status s-live">LIVE</span><div class="thumb">🌍</div><h3>Personal Portfolio</h3><p>This site: animated, responsive and built to be hosted free on GitHub Pages.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
+    <div class="card tilt rv"><span class="status s-wip">IN PROGRESS</span><div class="thumb t2">🛡️</div><h3>Fintech Security Content</h3><p>Instagram posts and videos explaining scams, safe payments and how financial platforms defend users.</p><div class="tags"><span class="tag">Instagram</span><span class="tag">Content</span></div></div>
+    <div class="card tilt rv"><span class="status s-live">ONGOING</span><div class="thumb t3">▶️</div><h3>YouTube Channel</h3><p>Tech tutorials and learning journeys on @larry6-coder, growing one video at a time.</p><div class="tags"><span class="tag">YouTube</span><span class="tag">Tutorials</span></div></div>
+    <div class="card tilt rv"><span class="status s-wip">LEARNING</span><div class="thumb t4">📈</div><h3>Market Platforms Study</h3><p>Exploring how trading platforms work behind the scenes, using a demo account to learn safely without real money.</p><div class="tags"><span class="tag">Demo account</span><span class="tag">Fintech</span></div></div>
+    <div class="card tilt rv"><span class="status s-soon">COMING SOON</span><div class="thumb t5">🧰</div><h3>Training Course Hub</h3><p>A page with computer training outlines, schedules and sign-up for upcoming classes.</p><div class="tags"><span class="tag">Training</span><span class="tag">Sign-up</span></div></div>
+    <div class="card tilt rv"><span class="status s-soon">COMING SOON</span><div class="thumb">🔒</div><h3>Cyber Safety Guide</h3><p>A simple, free guide for staying safe with mobile money, banking apps and online accounts.</p><div class="tags"><span class="tag">Guide</span><span class="tag">Security</span></div></div>
+   </div>
+  </section>
+  <div class="cta-band rv"><h2>Want something built?</h2><div class="btns" style="justify-content:center;margin-top:20px"><a class="btn pri mag" href="#contact">Work with me →</a></div></div>
+ </div>
+</main>
+
+<!-- UPDATES -->
+<main id="updates">
+ <div class="wrap">
+  <div class="pagehead rv"><div class="eyebrow">Updates</div><h1>What's <span class="grad">new</span></h1><p class="lead">A running log of launches, learning milestones and new things I can do for you.</p></div>
+  <section style="padding-top:30px">
+   <div class="tl">
+    <div class="it rv"><time>December 2026</time><h3>Portfolio goes live</h3><p>Launched this animated portfolio with dedicated pages for services, projects and updates.</p></div>
+    <div class="it rv"><time>December 2026</time><h3>Fintech + cybersecurity focus</h3><p>Started building an Instagram feed about the security side of fintech, with a new profile identity.</p></div>
+    <div class="it rv"><time>December 2026</time><h3>Learning how markets work</h3><p>Opened a demo trading account to study platforms and charts safely, with no real money at risk.</p></div>
+    <div class="it rv"><time>Ongoing</time><h3>YouTube growth</h3><p>Working on more consistent uploads and better tutorials for the channel.</p></div>
+   </div>
+   <div class="card feat rv" style="margin-top:34px"><h3>New things I can do for you</h3><p style="margin-bottom:6px">Newly added services and skills appear here as they're ready.</p><div class="tags"><span class="tag">✨ Cyber safety sessions</span><span class="tag">✨ Fintech security awareness</span><span class="tag">✨ Portfolio sites for creators</span></div></div>
+  </section>
+ </div>
+</main>
+
+<!-- CONTACT -->
+<main id="contact">
+ <div class="wrap">
+  <div class="pagehead rv"><div class="eyebrow">Contact</div><h1>Let's build <span class="grad">something</span></h1><p class="lead">Websites, networks, training or a security session: reach out on whichever channel you prefer.</p></div>
+  <section style="padding-top:30px">
+   <div class="grid g2" style="margin-top:0">
+    <a class="card tilt rv" href="https://wa.me/254769936767" target="_blank" rel="noopener"><div class="ico">💬</div><h3>WhatsApp</h3><p>0769 936 767</p></a>
+    <a class="card tilt rv" href="tel:+254769936767"><div class="ico">📞</div><h3>Call</h3><p>0769 936 767</p></a>
+    <div class="card tilt rv"><div class="ico">✉️</div><h3>Email</h3><p>vickstarndungu@gmail.com</p><a class="copy" href="mailto:vickstarndungu@gmail.com">Write email</a> <button class="copy" id="cp">Copy address</button></div>
+    <a class="card tilt rv" href="https://instagram.com/1160.larry" target="_blank" rel="noopener"><div class="ico">📸</div><h3>Instagram</h3><p>@1160.larry</p></a>
+    <a class="card tilt rv" href="https://youtube.com/@larry6-coder" target="_blank" rel="noopener"><div class="ico">▶️</div><h3>YouTube</h3><p>@larry6-coder</p></a>
+   </div>
+  </section>
+  <section style="padding-top:60px">
+   <div class="card feat rv" style="max-width:640px;margin:auto">
+    <h3>Send a quick message</h3><p>Fill this in and it opens WhatsApp with your message ready to send.</p>
+    <form class="form" id="qf">
+     <input id="fn" placeholder="Your name" required>
+     <select id="fs"><option>Website / portfolio</option><option>Network setup or repair</option><option>Computer training</option><option>Cyber safety session</option><option>Something else</option></select>
+     <textarea id="fm" placeholder="Tell me a bit about what you need" required></textarea>
+     <button class="btn pri" type="submit">Send on WhatsApp →</button>
+    </form>
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer>© <span id="yr"></span> Mike Lawrence · Web · Networking · Training · Fintech Security</footer>
+<a class="fab" id="wa" href="https://wa.me/254769936767" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<button class="fab" id="top" aria-label="Back to top">↑</button>
+<div id="toast">Copied!</div>
+<div id="lb" aria-hidden="true"><button id="lbx" aria-label="Close">✕</button><img alt="Mike Lawrence"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+// preloader
+addEventListener('load',()=>setTimeout(()=>$('#pre').classList.add('out'),900));
+setTimeout(()=>$('#pre').classList.add('out'),2500);
+// routing
+const pages=$$('main');
+function route(){
+  const raw=(location.hash||'#home').slice(1);let h=target();cur=h;
+  pages.forEach(p=>p.classList.toggle('show',p.id===h));
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===h));
+  $('#menu').classList.remove('open');
+  if(raw==='about'||raw==='gallery')document.getElementById(raw).scrollIntoView();else scrollTo(0,0);
+  setTimeout(()=>{observe();counters()},60);
+}
+let cur='home',tm=[];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const names={home:'Home',services:'Services',projects:'Projects',updates:'Updates',contact:'Contact'};
+function target(){let h=(location.hash||'#home').slice(1);if(h==='about'||h==='gallery')h='home';return document.getElementById(h)?h:'home'}
+function nav(){
+  const h=target();
+  if(h===cur||reduce){route();return}
+  const p=$('#pre');tm.forEach(clearTimeout);tm=[];
+  $('#preT').innerHTML='Loading <b>'+names[h]+'</b>…';
+  $('.pre-bar').innerHTML='<i></i>';p.style.setProperty('--d','.75s');
+  p.classList.add('quick');p.classList.remove('out');
+  tm.push(setTimeout(route,260),setTimeout(()=>p.classList.add('out'),950),setTimeout(()=>p.classList.remove('quick'),1300));
+}
+addEventListener('hashchange',nav);
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function observe(){$$('main.show .rv:not(.in)').forEach(el=>{el.style.transitionDelay=(Math.min([...el.parentNode.children].indexOf(el),5)*70)+'ms';io.observe(el)})}
+// counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const n=+e.target.dataset.count;let i=0;const t=setInterval(()=>{i++;e.target.textContent=i;if(i>=n)clearInterval(t)},180)}),{threshold:.6});
+function counters(){$$('main.show [data-count]').forEach(el=>{if(el.textContent==='0')cio.observe(el)})}
+// scroll: progress, nav hide, top btn
+let ly=0;addEventListener('scroll',()=>{const d=document.documentElement,y=d.scrollTop;
+ $('#bar').style.width=(y/(d.scrollHeight-d.clientHeight)*100||0)+'%';
+ $('#hd').classList.toggle('hide',y>ly&&y>140);ly=y;$('#top').classList.toggle('on',y>500)},{passive:true});
+$('#top').onclick=()=>scrollTo({top:0});
+// typing hero
+const words=['Web Developer','Networking Specialist','Computer Trainer','Fintech & Cyber Explorer'];
+let w=0,c=0,del=false;const t=$('#typed');
+(function tick(){const s=words[w];t.textContent=s.slice(0,c);
+ if(!del&&c===s.length){del=true;return setTimeout(tick,1600)}
+ if(del&&c===0){del=false;w=(w+1)%words.length}
+ c+=del?-1:1;setTimeout(tick,del?38:80)})();
+// marquee
+const items=['Web Development','Networking','Computer Training','Cyber Safety','Fintech Security','Responsive Design','Troubleshooting','Content Creation'];
+$('#mq').innerHTML=[...items,...items].map(i=>`<span>${i}</span>`).join('');
+// terminal
+const lines=[['cm','$ scan --target "mobile-money-app"'],['dim','Scanning account security...'],['ok','✔ 2-step verification: ON'],['ok','✔ PIN & OTP: never shared'],['no','✖ Suspicious link: BLOCKED'],['ok','✔ App from official store only'],['cm','$ status → <span class="ok">PROTECTED 🛡️</span>']];
+const tb=$('#term');let li=0;
+(function run(){if(li===0)tb.innerHTML='';
+ if(li<lines.length){const d=document.createElement('div');d.className=lines[li][0];d.innerHTML=lines[li][1];tb.appendChild(d);li++;setTimeout(run,li===1?700:620)}
+ else{li=0;setTimeout(run,3800)}})();
+// tips
+const tips=['Never share your OTP or PIN with anyone, even if they say they are from your bank or provider.','Turn on two-step verification for your email, social media and money apps.','Check the link before you click. Scam sites often copy the look of real ones.','Use a different strong password for every important account, and keep them in a password manager.','No real company will pressure you to send money urgently. Slow down and verify first.'];
+let ti=0;$('#dots').innerHTML=tips.map(()=>'<i></i>').join('');
+function showTip(){const el=$('#tipText');el.classList.add('sw');setTimeout(()=>{el.textContent=tips[ti];$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===ti));el.classList.remove('sw');ti=(ti+1)%tips.length},400)}
+showTip();setInterval(showTip,5500);
+// network canvas
+const cv=$('#net'),x=cv.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;const n=Math.min(80,Math.floor(W*H/17000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+(function draw(){x.clearRect(0,0,W,H);
+ for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle='rgba(45,212,191,.85)';x.beginPath();x.arc(p.x,p.y,1.8,0,6.3);x.fill()}
+ for(let i=0;i<pts.length;i++){const a=pts[i];
+  for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle='rgba(56,189,248,'+(1-d/130)*.35+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);if(dm<170){x.strokeStyle='rgba(245,196,81,'+(1-dm/170)*.55+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mouse.x,mouse.y);x.stroke()}}
+ requestAnimationFrame(draw)})();
+// desktop-only effects
+if(fine){
+ const g=$('#glow');addEventListener('pointermove',e=>{g.style.opacity=1;g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');if(c.classList.contains('tilt')){c.style.setProperty('--ry',(px-.5)*8+'deg');c.style.setProperty('--rx',(.5-py)*8+'deg')}});
+ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+}
+// contact
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('vickstarndungu@gmail.com');toast('Email copied!')}catch(e){toast('Copy failed, long-press the address')}};
+$('#qf').onsubmit=e=>{e.preventDefault();const m=`Hi Mike, my name is ${$('#fn').value}. I'm interested in: ${$('#fs').value}.\n\n${$('#fm').value}`;open('https://wa.me/254769936767?text='+encodeURIComponent(m),'_blank')};
+document.addEventListener('click',e=>{const im=e.target.closest('.fr>img');if(!im)return;$('#lb img').src=im.src;$('#lb').classList.add('on')});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+$('#yr').textContent=new Date().getFullYear();
+route();
+</script>
+</body>
+</html>
